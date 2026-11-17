@@ -50,7 +50,7 @@ const environment = await client.ready()
 | `context.launchSource` | `channel / appLauncher / invite`                                   |
 | `context.roomId?`      | 邀请入口携带的游戏房间参数，仅在 `invite` 场景出现                 |
 
-需要用户资料时接入[游戏后端登录](../guide/server-login.md)；需要频道大厅或邀请目标校验时，由后端[查询上下文](../guide/context.md)。
+需要用户资料时接入[游戏后端登录](../guide/server-login.md)；需要频道、私信、实例或邀请目标信息时，照[获取游戏上下文的 4 个步骤](../guide/context.md)接入。当前 `ready()` 和 context 响应不直接提供服务器 ID，说明见[服务器 ID](../guide/context.md#server-id)。
 
 ## session.get(input): Promise&lt;SessionCodeResult&gt;
 

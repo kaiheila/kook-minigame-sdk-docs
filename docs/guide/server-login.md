@@ -29,7 +29,7 @@ grant_type=authorization_code&client_id=...&client_secret=...&redirect_uri=...&c
 
 使用返回的 Bearer `access_token` 调用 `GET /api/v3/user/me`，取得可信用户身份。token 的 `expires_in` 是秒数；SDK 授权码结果的 `expiresAt` 是 Unix 毫秒，不能混用。用户接口字段及应用开放标识以目标平台接口定义为准，不使用 SDK 候选用户的临时 ID 建号。
 
-应用凭据与 token 保存在游戏后端，生产请求使用 HTTPS；需要实例或邀请关系时继续[查询上下文](./context.md)。
+应用凭据与 token 保存在游戏后端，生产请求使用 HTTPS。需要频道／私信位置、实例人数或邀请目标时，换码后照[获取游戏上下文第 3 步](./context.md#第-3-步-游戏后端请求-context-接口)查询；已有有效授权可直接复用，不必重新登录。
 
 ## 游戏登录事务与浏览器会话
 

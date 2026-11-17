@@ -44,7 +44,7 @@ export default defineConfig({
           { text: '快速开始', link: '/guide/quick-start' },
           { text: '启动与授权时序', link: '/guide/authorization' },
           { text: '游戏后端登录', link: '/guide/server-login' },
-          { text: '按需查询上下文', link: '/guide/context' },
+          { text: '获取游戏上下文', link: '/guide/context' },
           { text: '权限与能力', link: '/guide/permissions' },
           { text: '生命周期、离开与恢复', link: '/guide/lifecycle' },
           { text: '邀请与参与者', link: '/guide/social' },

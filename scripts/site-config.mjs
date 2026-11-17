@@ -9,7 +9,7 @@ export const pages = [
   ['guide/quick-start.md', '快速开始', '正式包名、版本选择与接入流程'],
   ['guide/authorization.md', '启动与授权时序', '先开游戏、后授权；授权取消与服务端换码'],
   ['guide/server-login.md', '游戏后端登录', 'state、redirect_uri、OAuth 凭据和游戏登录态'],
-  ['guide/context.md', '按需查询上下文', '可信实例、频道大厅、邀请目标和游戏房间准入'],
+  ['guide/context.md', '获取游戏上下文', '4 步获取频道、私信、实例、参与状态和邀请目标'],
   ['guide/permissions.md', '权限与能力', 'availableScopes、用户授权与 capability 的区别'],
   ['guide/lifecycle.md', '生命周期、离开与恢复', '加载上报、主动离开、连接变化与资源清理'],
   ['guide/social.md', '邀请与参与者', '原生弹窗、候选身份、分页与参与者变化'],

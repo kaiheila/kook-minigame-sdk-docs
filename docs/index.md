@@ -53,7 +53,7 @@ startGame().catch(console.error)
 - 先把页面跑起来：[快速开始](./guide/quick-start.md)、[生命周期](./guide/lifecycle.md)。
 - 需要 KOOK 身份登录：[启动与授权](./guide/authorization.md)、[游戏后端登录](./guide/server-login.md)。
 - 做多人社交：[权限与能力](./guide/permissions.md)、[邀请与参与者](./guide/social.md)。
-- 做频道大厅、核验实例或邀请目标：[按需查询上下文](./guide/context.md)。
+- 获取当前频道／私信位置、平台实例或邀请目标：[获取游戏上下文的 4 个步骤](./guide/context.md)。
 - 打开帮助、官网等网页：[打开外链](./api/business.md#ui-open-external-link)，保留 KOOK 的跳转提示与风险检查。
 - 给游戏增加全屏按钮：[请求全屏](./api/business.md#ui-request-fullscreen)，直接从用户点击请求宿主承载全屏。
 - 给游戏增加退出按钮：[主动离开游戏](./guide/lifecycle.md#主动离开游戏)，与 SDK 本地销毁分别处理。
