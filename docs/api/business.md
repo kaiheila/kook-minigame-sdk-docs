@@ -107,6 +107,20 @@ fullscreenButton?.addEventListener('click', async () => {
 
 ## 事件
 
+### audio.onVolumeChanged(listener) {#audio-on-volume-changed}
+
+自 SDK 1.4.0 提供。先完成 `ready()` 并确认 `client.hasCapability('audio.onVolumeChanged')`。订阅无需 OAuth。
+
+```ts
+const subscription = await client.audio.onVolumeChanged(({ volume, muted }) => {
+  setHostVolumeMultiplier(muted ? 0 : volume)
+})
+```
+
+返回 `Promise<KookSubscription>`。Promise 成功前会先调用一次 listener，交付当前音量。之后每次变化都收到完整的只读 `AudioVolumeState`。其中 `volume` 为 0～1 的线性幅度倍率，`muted` 为独立静音开关，`revision` 用于当前订阅流内排序。订阅建立最多等待 5 秒。结束监听时调用 `await subscription.unsubscribe()`。
+
+用同一个倍率覆盖现有及新创建的音源。[接入示例](../guide/audio-volume.md) · [公开类型](./types.md#audio-volume-state)
+
 ### instance.onParticipantsChanged(listener)
 
 需先取得 `get_user_info` OAuth 授权。回调收到 `{ revision: number }` 后，重新调用 `instance.getParticipants()` 更新名单。

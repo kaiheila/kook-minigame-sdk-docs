@@ -1,6 +1,6 @@
 # 类型定义
 
-以下为 SDK **1.3.1** 的公开类型快照（2026-11-11），与该版本 SDK 的公开声明一致。`allowedHostOrigins` 在自动模式追加到默认来源并去重，完整显式绑定保持原有行为；没有新增方法签名。1.2.0 不含 `ui.openExternalLink()` 和 `ui.requestFullscreen()`；1.1.0 不含 `lifecycle.leave()`。使用对应版本包后直接导入类型，无需复制声明。
+以下为 SDK **1.4.0** 的公开类型快照，更新于 2026-12-01。使用对应版本包后直接导入类型。1.4.0 新增 `audio.onVolumeChanged()` 和 `AudioVolumeState`。[接入游戏音量](../guide/audio-volume.md)
 
 新接入优先使用可选的 `KookAutoLaunchOptions`；`KookClientOptions` 用于兼容已有显式绑定。`Scope` 为开放字符串，能力是否可用由当前连接上的 `hasCapability()` 判断。
 
@@ -100,6 +100,7 @@ export type KookCapability =
   | 'auth.onStateChanged'
   | 'lifecycle.onStateChanged'
   | 'instance.onParticipantsChanged'
+  | 'audio.onVolumeChanged'
 export interface LaunchContext {
   readonly contextType: 'text_channel' | 'voice_channel' | 'user_dm' | 'mini_game_dm'
   readonly launchSource: 'channel' | 'appLauncher' | 'invite'
@@ -231,6 +232,15 @@ export type LifecycleSnapshot = {
       readonly reason: 'user_exit' | 'taken_over' | 'permission_revoked' | 'context_unavailable' | 'host_closed'
     }
 )
+/** Host volume multiplier, independent of the game's own audio preferences and OAuth. */
+export interface AudioVolumeState {
+  /** Non-negative safe integer, ordered within the current subscription stream. */
+  readonly revision: number
+  /** Finite linear amplitude multiplier in [0, 1]. Never multiply an already scaled value. */
+  readonly volume: number
+  /** Apply zero output while preserving volume for unmute. */
+  readonly muted: boolean
+}
 export interface KookSubscription {
   /** Idempotent local removal and best-effort transport cleanup. */
   readonly unsubscribe: () => Promise<void>
@@ -268,6 +278,10 @@ export interface KookClient {
     /** Requests fullscreen for the current host game carrier. Call directly from a user click. */
     readonly requestFullscreen: () => Promise<void>
   }
+  readonly audio: {
+    /** Requires ready and capability, not OAuth. Delivers the initial snapshot before resolving. */
+    readonly onVolumeChanged: (listener: (state: AudioVolumeState) => void) => Promise<KookSubscription>
+  }
   readonly officialServer: {
     readonly getStatus: () => Promise<OfficialServerStatus>
   }
@@ -286,3 +300,7 @@ export interface KookClient {
 /** Creates no listener or channel until connect()/ready(). Explicit bindings remain supported. */
 export declare function createKookClient(options?: KookClientOptions | KookAutoLaunchOptions): KookClient
 ```
+
+## AudioVolumeState {#audio-volume-state}
+
+`revision` 是当前订阅流的版本号，`volume` 是 0～1 的线性幅度倍率，`muted` 为静音开关。有效倍率可用 `muted ? 0 : volume` 计算。[音量订阅 API](./business.md#audio-on-volume-changed)

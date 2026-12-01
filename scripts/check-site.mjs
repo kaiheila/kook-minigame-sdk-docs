@@ -55,6 +55,10 @@ for (const [name, text] of [
     `Stale release metadata: ${name}`
   )
   assert(text.includes('guide/context.md'), `Missing optional context guide: ${name}`)
+  assert(
+    text.includes('guide/audio-volume.md') && text.includes('audio.onVolumeChanged('),
+    `Missing game volume integration: ${name}`
+  )
   assert(text.includes(sdkReleaseStatus), `Stale SDK release status: ${name}`)
   assert(
     text.includes('allowedHostOrigins') &&

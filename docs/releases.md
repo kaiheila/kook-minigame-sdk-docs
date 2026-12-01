@@ -1,14 +1,20 @@
 # 版本与支持范围
 
-## 当前文档版本：1.3.1
+## 当前文档版本 1.4.0
 
-本文档对应已发布的 SDK `1.3.1`，更新于 2026-11-11。固定安装并提交锁文件：
+SDK `1.4.0` 已发布到 npm 的 `next` 标签。本文更新于 2026-12-01。请按具体版本安装并提交锁文件。
 
 ```sh
-pnpm add --save-exact @kookapp/kook-minigame-sdk@1.3.1
+pnpm add --save-exact @kookapp/kook-minigame-sdk@1.4.0
 ```
 
 ESM 使用具名导入 `import { createKookClient } from '@kookapp/kook-minigame-sdk'`，CommonJS 从 `require(...)` 解构同名成员。更早版本的入口及权限行为可能不同，升级时对照[迁移指南](./guide/migration.md)。
+
+## 1.4.0 游戏音量
+
+- 新增 `client.audio.onVolumeChanged(listener)` 及公开类型 `AudioVolumeState`，提供当前音量快照和后续变更。
+- 完成 `ready()` 后检查同名 capability。支持音量的宿主收到有效订阅后会显示游戏音量入口。
+- 游戏将 KOOK 倍率应用到自己的音频输出，保留游戏内音乐、音效和静音设置。[接入游戏音量](./guide/audio-volume.md)
 
 ## 1.3.1 保留默认宿主来源
 
@@ -64,7 +70,7 @@ ESM 使用具名导入 `import { createKookClient } from '@kookapp/kook-minigame
 
 ## 支持范围
 
-当前源码覆盖 PC/Web 的自动启动、ready、授权码入口、本地能力及授权检查、候选与参与者查询、原生邀请及官方服务器弹框、加载上报、主动离开、外链安全跳转、请求宿主全屏、固定事件和受控恢复。可选能力以目标宿主实际声明及行为为准。
+发布包覆盖 PC/Web 的自动启动、ready、授权码入口、本地能力及授权检查、候选与参与者查询、原生邀请及官方服务器弹框、加载上报、主动离开、外链安全跳转、请求宿主全屏、游戏音量订阅、固定事件和受控恢复。可选能力以目标宿主实际声明及行为为准。
 
 发布包提供 ESM、CJS、浏览器全局构建及 TypeScript 类型，使用 ES2020 原生能力，不内置 polyfill。Node.js 版本要求针对开发工具；游戏及其依赖仍需在目标 KOOK 环境验证浏览器兼容性。
 
