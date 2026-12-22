@@ -5,7 +5,7 @@ description: 游戏先运行，在需要 KOOK 身份和数据时申请用户授�
 
 # 将小游戏接入 KOOK
 
-**文档版本 `@kookapp/kook-minigame-sdk@1.4.0` 已发布到 npm 的 `next` 标签。更新于 2026-12-01。** [快速开始](./guide/quick-start.md)
+**游戏接入须使用 `@kookapp/kook-minigame-sdk@1.5.1`。** [快速开始](./guide/quick-start.md)
 
 KOOK 小游戏 SDK 连接游戏页面与 KOOK 客户端，提供启动环境、用户授权入口、邀请弹窗、参与者和生命周期能力。游戏页面先运行，在需要 KOOK 身份或数据时申请授权。
 
@@ -62,6 +62,6 @@ startGame().catch(console.error)
 
 ## 文档版本
 
-1.4.0 增加游戏音量订阅。自动模式配置测试来源时继续保留 `https://www.kookapp.cn`。[版本说明](./releases.md)
+本文档对应 SDK `1.5.1`，更新于 2026-12-22。[版本说明](./releases.md)
 
 AI 编程工具可从 [llms.txt](/llms.txt) 读取索引，或使用 [完整 Markdown 文档](/llms-full.txt)。

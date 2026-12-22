@@ -1,14 +1,14 @@
 # 迁移与常见问题
 
-基础启动继续使用“先开游戏，后授权”。从旧版升级时更新 SDK 调用及业务状态判断。
+从旧版升级时，请直接固定安装 `@kookapp/kook-minigame-sdk@1.5.1` 并提交锁文件。以下按历史版本列出迁移事项，无需逐个安装旧版。
 
 ## 从 1.3.1 升级到 1.4.0
 
-固定安装 `@kookapp/kook-minigame-sdk@1.4.0` 并提交锁文件。游戏有声音时，在首次播放前完成 `ready()`，检查 `audio.onVolumeChanged` capability，并将订阅回调接到游戏总混音器。[可复制的接入示例](./audio-volume.md)
+游戏有声音时，在首次播放前完成 `ready()`，检查 `audio.onVolumeChanged` capability，并将订阅回调接到游戏总混音器。[可复制的接入示例](./audio-volume.md)
 
 ## 从 1.3.0 升级到 1.3.1 {#upgrade-1-3-1}
 
-固定安装 `@kookapp/kook-minigame-sdk@1.3.1` 并提交锁文件。自动模式的 `allowedHostOrigins` 从覆盖默认列表改为与默认来源合并、去重，始终保留 `https://www.kookapp.cn`：
+自动模式的 `allowedHostOrigins` 从覆盖默认列表改为与默认来源合并、去重，始终保留 `https://www.kookapp.cn`：
 
 ```ts
 const client = createKookClient({
@@ -24,7 +24,7 @@ await client.ready()
 
 ## 从 1.2.0 升级到 1.3.0
 
-固定安装 `@kookapp/kook-minigame-sdk@1.3.0` 并提交锁文件，按玩法增加两个可选 API：
+按玩法增加两个可选 API：
 
 - 帮助／官网等外链按钮使用 `client.ui.openExternalLink({ url })`；由宿主保留消息外链安全跳转，不增加跳过检查的参数。
 - 全屏按钮直接调用 `client.ui.requestFullscreen()`；不要先等待其他异步操作，成功后按宿主全屏表现使用，取消通过 Esc 或宿主按钮。
@@ -33,8 +33,6 @@ await client.ready()
 已有初始化、授权、邀请和 `lifecycle.leave()` 调用保持兼容，新增 API 不要求改变游戏后端。详见[打开外链](../api/business.md#ui-open-external-link)、[请求全屏](../api/business.md#ui-request-fullscreen)和[类型定义](../api/types.md)。
 
 ## 迁移到 1.2.0
-
-1.2.0 已发布，固定安装 `@kookapp/kook-minigame-sdk@1.2.0` 并提交锁文件。
 
 1. 删除游戏侧的 `waitForKookLaunch`／`kook-launch.ts`、启动消息监听、重投和绑定缓存，改为 `createKookClient()` → `ready()`。
 2. 正式环境省略启动参数；测试环境把旧来源白名单作为 `allowedHostOrigins` 交给 SDK，不再自己处理消息校验。

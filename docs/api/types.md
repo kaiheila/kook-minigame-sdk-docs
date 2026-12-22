@@ -1,6 +1,6 @@
 # 类型定义
 
-以下为 SDK **1.4.0** 的公开类型快照，更新于 2026-12-01。使用对应版本包后直接导入类型。1.4.0 新增 `audio.onVolumeChanged()` 和 `AudioVolumeState`。[接入游戏音量](../guide/audio-volume.md)
+请从 `@kookapp/kook-minigame-sdk@1.5.1` 直接导入类型，以该版本随包提供的声明为准。以下为公开类型示例。[接入游戏音量](../guide/audio-volume.md)
 
 新接入优先使用可选的 `KookAutoLaunchOptions`；`KookClientOptions` 用于兼容已有显式绑定。`Scope` 为开放字符串，能力是否可用由当前连接上的 `hasCapability()` 判断。
 

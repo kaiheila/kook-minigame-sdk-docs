@@ -1,9 +1,9 @@
 # 接入游戏音量
 
-使用 `@kookapp/kook-minigame-sdk@1.4.0` 接收 KOOK 工具栏里的游戏音量和静音状态。PC 和 Web 使用同一个 API，`ready()` 后即可订阅，无需 OAuth 或游戏登录。
+使用 `@kookapp/kook-minigame-sdk@1.5.1` 接收 KOOK 工具栏里的游戏音量和静音状态。PC 和 Web 使用同一个 API，`ready()` 后即可订阅，无需 OAuth 或游戏登录。
 
 ```sh
-pnpm add --save-exact @kookapp/kook-minigame-sdk@1.4.0
+pnpm add --save-exact @kookapp/kook-minigame-sdk@1.5.1
 ```
 
 ## 复制接入示例

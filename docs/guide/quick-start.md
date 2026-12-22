@@ -1,6 +1,6 @@
 # 快速开始
 
-对应 SDK **1.4.0**，更新于 2026-12-01。创建客户端、完成 ready，再按玩法调用 API。
+游戏接入须使用 **SDK 1.5.1**。本文更新于 2026-12-22。创建客户端、完成 ready，再按玩法调用 API。
 
 ## 接入前准备
 
@@ -8,10 +8,10 @@
 - 默认信任 `https://www.kookapp.cn`；测试环境通过 `allowedHostOrigins` 追加平台提供的精确 HTTPS origin，默认来源仍然保留。
 - 需要身份或存档时，再准备 OAuth 应用和游戏后端；无需登录的玩法可先完成基础接入。
 
-SDK 1.4.0 已发布到 npm 的 `next` 标签。请按具体版本安装并提交锁文件。
+首次接入或升级时，请固定安装以下版本并提交锁文件。
 
 ```sh
-pnpm add --save-exact @kookapp/kook-minigame-sdk@1.4.0
+pnpm add --save-exact @kookapp/kook-minigame-sdk@1.5.1
 ```
 
 ESM 使用具名导入；CommonJS 从 `require(...)` 解构 `createKookClient`；无打包器时使用 `window.KOOKMiniGame.createKookClient`。版本差异见[版本说明](../releases.md)。

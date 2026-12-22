@@ -1,11 +1,11 @@
 # 版本与支持范围
 
-## 当前文档版本 1.4.0
+## 当前文档版本 1.5.1
 
-SDK `1.4.0` 已发布到 npm 的 `next` 标签。本文更新于 2026-12-01。请按具体版本安装并提交锁文件。
+游戏接入须使用 SDK `1.5.1`。本文更新于 2026-12-22。请固定安装以下版本并提交锁文件。
 
 ```sh
-pnpm add --save-exact @kookapp/kook-minigame-sdk@1.4.0
+pnpm add --save-exact @kookapp/kook-minigame-sdk@1.5.1
 ```
 
 ESM 使用具名导入 `import { createKookClient } from '@kookapp/kook-minigame-sdk'`，CommonJS 从 `require(...)` 解构同名成员。更早版本的入口及权限行为可能不同，升级时对照[迁移指南](./guide/migration.md)。
